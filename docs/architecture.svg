@@ -1,0 +1,137 @@
+<svg viewBox="0 0 1100 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="550" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Rechecker — 15-Agent Chain-of-Verification</text>
+  <text x="550" y="58" text-anchor="middle" font-size="13" fill="#64748b">Each agent adds a lens AND verifies every prior finding</text>
+
+  <!-- Inputs -->
+  <rect x="40" y="90" width="220" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="150" y="115" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">Inputs</text>
+  <text x="150" y="138" text-anchor="middle" font-size="12" fill="#334155">Code (file/diff/PR)</text>
+  <text x="150" y="156" text-anchor="middle" font-size="12" fill="#334155">User context</text>
+  <text x="150" y="174" text-anchor="middle" font-size="12" fill="#334155">What user is worried about</text>
+
+  <!-- Ground Truth -->
+  <rect x="290" y="90" width="260" height="90" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="420" y="115" text-anchor="middle" font-size="14" font-weight="600" fill="#78350f">Step 0: Ground Truth</text>
+  <text x="420" y="138" text-anchor="middle" font-size="12" fill="#334155">Linters · Type checkers · Tests</text>
+  <text x="420" y="156" text-anchor="middle" font-size="12" fill="#334155">Dependency audits · SBOM</text>
+  <text x="420" y="174" text-anchor="middle" font-size="11" font-style="italic" fill="#78350f">Real output beats reasoning</text>
+
+  <!-- Orchestrator -->
+  <rect x="580" y="90" width="220" height="90" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="690" y="115" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Orchestrator</text>
+  <text x="690" y="138" text-anchor="middle" font-size="12" fill="#334155">Spawns agents sequentially</text>
+  <text x="690" y="156" text-anchor="middle" font-size="12" fill="#334155">Passes full chain forward</text>
+  <text x="690" y="174" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">Glue, not cleverness</text>
+
+  <!-- Legend -->
+  <rect x="830" y="90" width="230" height="90" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-width="1"/>
+  <text x="945" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="#18181b">Legend</text>
+  <rect x="845" y="122" width="14" height="14" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="867" y="134" font-size="11" fill="#334155">Mapper (grounds chain)</text>
+  <rect x="845" y="140" width="14" height="14" fill="#ecfccb" stroke="#65a30d"/>
+  <text x="867" y="152" font-size="11" fill="#334155">Specialist (adds lens)</text>
+  <rect x="845" y="158" width="14" height="14" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="867" y="170" font-size="11" fill="#334155">Power agent (red-team/fix)</text>
+
+  <!-- Vertical chain -->
+  <!-- Agent 1 -->
+  <rect x="80" y="220" width="940" height="46" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="110" y="248" font-size="14" font-weight="700" fill="#075985">1</text>
+  <text x="150" y="241" font-size="13" font-weight="600" fill="#0c4a6e">Mapper</text>
+  <text x="150" y="258" font-size="11" fill="#334155">Structure, entry points, assumed contract — no findings, just grounds every downstream agent</text>
+
+  <!-- Specialist agents 2-12 -->
+  <g>
+    <!-- 2 -->
+    <rect x="80" y="276" width="940" height="34" rx="6" fill="#ecfccb" stroke="#65a30d" stroke-width="1.2"/>
+    <text x="110" y="298" font-size="13" font-weight="700" fill="#365314">2</text>
+    <text x="150" y="291" font-size="12" font-weight="600" fill="#365314">Correctness</text>
+    <text x="280" y="298" font-size="11" fill="#475569">Logic bugs, off-by-one, control-flow mistakes</text>
+
+    <!-- 3 -->
+    <rect x="80" y="316" width="940" height="34" rx="6" fill="#ecfccb" stroke="#65a30d" stroke-width="1.2"/>
+    <text x="110" y="338" font-size="13" font-weight="700" fill="#365314">3</text>
+    <text x="150" y="331" font-size="12" font-weight="600" fill="#365314">Error Handling</text>
+    <text x="280" y="338" font-size="11" fill="#475569">Exceptions, edge cases, partial failures, timeouts</text>
+
+    <!-- 4 -->
+    <rect x="80" y="356" width="940" height="34" rx="6" fill="#ecfccb" stroke="#65a30d" stroke-width="1.2"/>
+    <text x="110" y="378" font-size="13" font-weight="700" fill="#365314">4</text>
+    <text x="150" y="371" font-size="12" font-weight="600" fill="#365314">Security</text>
+    <text x="280" y="378" font-size="11" fill="#475569">Injection, auth, secrets, input validation, crypto, SSRF</text>
+
+    <!-- 5 -->
+    <rect x="80" y="396" width="940" height="34" rx="6" fill="#ecfccb" stroke="#65a30d" stroke-width="1.2"/>
+    <text x="110" y="418" font-size="13" font-weight="700" fill="#365314">5</text>
+    <text x="150" y="411" font-size="12" font-weight="600" fill="#365314">Concurrency</text>
+    <text x="280" y="418" font-size="11" fill="#475569">Races, shared state, resource leaks, deadlocks</text>
+
+    <!-- 6 -->
+    <rect x="80" y="436" width="940" height="34" rx="6" fill="#ecfccb" stroke="#65a30d" stroke-width="1.2"/>
+    <text x="110" y="458" font-size="13" font-weight="700" fill="#365314">6</text>
+    <text x="150" y="451" font-size="12" font-weight="600" fill="#365314">Performance</text>
+    <text x="280" y="458" font-size="11" fill="#475569">Complexity, hot paths, I/O patterns, allocations</text>
+
+    <!-- 7 -->
+    <rect x="80" y="476" width="940" height="34" rx="6" fill="#ecfccb" stroke="#65a30d" stroke-width="1.2"/>
+    <text x="110" y="498" font-size="13" font-weight="700" fill="#365314">7</text>
+    <text x="150" y="491" font-size="12" font-weight="600" fill="#365314">Data Integrity</text>
+    <text x="280" y="498" font-size="11" fill="#475569">Transactions, schema drift, idempotency, data loss paths</text>
+
+    <!-- 8 -->
+    <rect x="80" y="516" width="940" height="34" rx="6" fill="#ecfccb" stroke="#65a30d" stroke-width="1.2"/>
+    <text x="110" y="538" font-size="13" font-weight="700" fill="#365314">8</text>
+    <text x="150" y="531" font-size="12" font-weight="600" fill="#365314">Dependencies</text>
+    <text x="280" y="538" font-size="11" fill="#475569">Supply chain, CVEs, pinning, typosquats, license risk</text>
+
+    <!-- 9 -->
+    <rect x="80" y="556" width="940" height="34" rx="6" fill="#ecfccb" stroke="#65a30d" stroke-width="1.2"/>
+    <text x="110" y="578" font-size="13" font-weight="700" fill="#365314">9</text>
+    <text x="150" y="571" font-size="12" font-weight="600" fill="#365314">Observability</text>
+    <text x="280" y="578" font-size="11" fill="#475569">Logs, metrics, traces, rollout posture, on-call readability</text>
+
+    <!-- 10 -->
+    <rect x="80" y="596" width="940" height="34" rx="6" fill="#ecfccb" stroke="#65a30d" stroke-width="1.2"/>
+    <text x="110" y="618" font-size="13" font-weight="700" fill="#365314">10</text>
+    <text x="150" y="611" font-size="12" font-weight="600" fill="#365314">Tests</text>
+    <text x="280" y="618" font-size="11" fill="#475569">Coverage on risky paths, brittle tests, flakiness</text>
+
+    <!-- 11 -->
+    <rect x="80" y="636" width="940" height="34" rx="6" fill="#ecfccb" stroke="#65a30d" stroke-width="1.2"/>
+    <text x="110" y="658" font-size="13" font-weight="700" fill="#365314">11</text>
+    <text x="150" y="651" font-size="12" font-weight="600" fill="#365314">API Design</text>
+    <text x="280" y="658" font-size="11" fill="#475569">Contracts, coupling, backwards compatibility</text>
+
+    <!-- 12 -->
+    <rect x="80" y="676" width="940" height="34" rx="6" fill="#ecfccb" stroke="#65a30d" stroke-width="1.2"/>
+    <text x="110" y="698" font-size="13" font-weight="700" fill="#365314">12</text>
+    <text x="150" y="691" font-size="12" font-weight="600" fill="#365314">Readability</text>
+    <text x="280" y="698" font-size="11" fill="#475569">Structure, docs, magic numbers, hidden assumptions</text>
+  </g>
+
+  <!-- Power agents -->
+  <rect x="80" y="716" width="940" height="42" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="110" y="742" font-size="13" font-weight="700" fill="#991b1b">13</text>
+  <text x="150" y="735" font-size="12" font-weight="700" fill="#991b1b">Red-Team</text>
+  <text x="280" y="742" font-size="11" fill="#475569">Attempts working PoCs → flips findings to EXPLOITABLE</text>
+
+  <rect x="80" y="764" width="940" height="42" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="110" y="790" font-size="13" font-weight="700" fill="#991b1b">14</text>
+  <text x="150" y="783" font-size="12" font-weight="700" fill="#991b1b">Fix-Verifier</text>
+  <text x="280" y="790" font-size="11" fill="#475569">Writes minimal unified-diff patches → flags them FIX READY</text>
+
+  <!-- Arrows from Step 0 blocks to chain -->
+  <path d="M 420 180 L 420 220" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-dashed)"/>
+  <path d="M 690 180 L 690 220" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 150 180 L 150 220" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+</svg>
